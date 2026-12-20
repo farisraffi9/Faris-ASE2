@@ -1,0 +1,39 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  └─ TreatmentChargeServiceTest ✔
+│     └─ servicePricingDoesNotOverwriteChargeDefault() ✘ expected: <250.00> but was: <275.00>
+└─ JUnit Vintage ✔
+
+Failures (1):
+  JUnit Jupiter:TreatmentChargeServiceTest:servicePricingDoesNotOverwriteChargeDefault()
+    MethodSource [className = 'com.lhm.lhmcostestimation.TreatmentChargeServiceTest', methodName = 'servicePricingDoesNotOverwriteChargeDefault', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <250.00> but was: <275.00>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+       com.lhm.lhmcostestimation.TreatmentChargeServiceTest.servicePricingDoesNotOverwriteChargeDefault(TreatmentChargeServiceTest.java:22)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+Test run finished after 73 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         1 tests failed          ]
+

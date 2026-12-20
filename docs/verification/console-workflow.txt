@@ -1,0 +1,135 @@
+LH MEDICAL COMPANY - ESTIMATE TREATMENT COSTS
+Demonstration only: fictional clients and charges.
+
+Select a planned treatment course
+1. TC-001 - Standard pricing
+2. TC-002 - Insurance-adjusted pricing
+3. TC-003 - Missing operation fee
+0. Exit
+Choice: 
+Course: TC-001 | Client: Alex Taylor | Practitioner: Dr. Morgan
+
+ESTIMATE EST-001 | 2026-12-17 | PENDING
+Presented by: Dr. Morgan (CP-01)
+Pricing: Standard
+All amounts in GBP
+Treatment                  Qty   Unit fee   External  Insurance     Amount
+---------------------------------------------------------------------------
+Consultation                 2      75.00       0.00       0.00     150.00
+Operation                    1     800.00     100.00       0.00     900.00
+Vaccination                  1      50.00       0.00       0.00      50.00
+Medicine                     3      25.00       0.00       0.00      75.00
+---------------------------------------------------------------------------
+Total estimated cost: GBP 1175.00
+
+Client decision
+1. Agree
+2. Request changes
+3. Decline
+0. Return to courses
+Choice: Select the planned item to revise:
+1. Consultation
+2. Operation
+3. Vaccination
+4. Medicine
+Item number (0 to cancel): New quantity (currently 2): New verified unit fee, GBP (currently 75.00): Revision saved separately. Client must review the new estimate.
+
+ESTIMATE EST-002 | 2026-12-17 | PENDING
+Presented by: Dr. Morgan (CP-01)
+Pricing: Standard
+All amounts in GBP
+Treatment                  Qty   Unit fee   External  Insurance     Amount
+---------------------------------------------------------------------------
+Consultation                 3         75       0.00       0.00     225.00
+Operation                    1     800.00     100.00       0.00     900.00
+Vaccination                  1      50.00       0.00       0.00      50.00
+Medicine                     3      25.00       0.00       0.00      75.00
+---------------------------------------------------------------------------
+Total estimated cost: GBP 1250.00
+
+Client decision
+1. Agree
+2. Request changes
+3. Decline
+0. Return to courses
+Choice: Select the planned item to revise:
+1. Consultation
+2. Operation
+3. Vaccination
+4. Medicine
+Item number (0 to cancel): New quantity (currently 3): New verified unit fee, GBP (currently 75): Revision saved separately. Client must review the new estimate.
+
+ESTIMATE EST-003 | 2026-12-17 | PENDING
+Presented by: Dr. Morgan (CP-01)
+Pricing: Standard
+All amounts in GBP
+Treatment                  Qty   Unit fee   External  Insurance     Amount
+---------------------------------------------------------------------------
+Consultation                 1         75       0.00       0.00      75.00
+Operation                    1     800.00     100.00       0.00     900.00
+Vaccination                  1      50.00       0.00       0.00      50.00
+Medicine                     3      25.00       0.00       0.00      75.00
+---------------------------------------------------------------------------
+Total estimated cost: GBP 1100.00
+
+Client decision
+1. Agree
+2. Request changes
+3. Decline
+0. Return to courses
+Choice: Client decision recorded: AGREED
+Estimate and agreement saved against TC-001.
+
+Estimate history (course TC-001)
+EST-001 | GBP 1175.00 | SUPERSEDED
+EST-002 | GBP 1250.00 | SUPERSEDED
+EST-003 | GBP 1100.00 | AGREED
+
+Select a planned treatment course
+1. TC-001 - Standard pricing
+2. TC-002 - Insurance-adjusted pricing
+3. TC-003 - Missing operation fee
+0. Exit
+Choice: 
+Course: TC-002 | Client: Jordan Reed | Practitioner: Dr. Morgan
+
+ESTIMATE EST-004 | 2026-12-17 | PENDING
+Presented by: Dr. Morgan (CP-01)
+Pricing: Insurance-adjusted
+All amounts in GBP
+Treatment                  Qty   Unit fee   External  Insurance     Amount
+---------------------------------------------------------------------------
+Consultation                 2      75.00       0.00      10.00     160.00
+Operation                    1     800.00     100.00      15.00     915.00
+Vaccination                  1      50.00       0.00       0.00      50.00
+Medicine                     3      25.00       0.00       0.00      75.00
+---------------------------------------------------------------------------
+Total estimated cost: GBP 1200.00
+
+Client decision
+1. Agree
+2. Request changes
+3. Decline
+0. Return to courses
+Choice: Client decision recorded: DECLINED
+Estimate remains unapproved.
+
+Estimate history (course TC-002)
+EST-004 | GBP 1200.00 | DECLINED
+
+Select a planned treatment course
+1. TC-001 - Standard pricing
+2. TC-002 - Insurance-adjusted pricing
+3. TC-003 - Missing operation fee
+0. Exit
+Choice: 
+Course: TC-003 | Client: Sam Ellis | Practitioner: Dr. Morgan
+Estimate unapproved: TC-003-02 (Operation): missing unit fee
+No estimate saved. Check the missing charge with the provider.
+Enter 1 to enter a verified operation fee, or 0 to return: 
+Select a planned treatment course
+1. TC-001 - Standard pricing
+2. TC-002 - Insurance-adjusted pricing
+3. TC-003 - Missing operation fee
+0. Exit
+Choice: Session ended. Demonstration records are stored in memory only.

@@ -1,0 +1,43 @@
+LH MEDICAL COMPANY - ESTIMATE TREATMENT COSTS
+Demonstration only: fictional clients and charges.
+
+Select a planned treatment course
+1. TC-001 - Standard pricing
+2. TC-002 - Insurance-adjusted pricing
+3. TC-003 - Missing operation fee
+0. Exit
+Choice: 
+Course: TC-003 | Client: Sam Ellis | Practitioner: Dr. Morgan
+Estimate unapproved: TC-003-02 (Operation): missing unit fee
+No estimate saved. Check the missing charge with the provider.
+Enter 1 to enter a verified operation fee, or 0 to return: Verified operation fee (GBP): 
+ESTIMATE EST-001 | 2026-12-17 | PENDING
+Presented by: Dr. Morgan (CP-01)
+Pricing: Standard
+All amounts in GBP
+Treatment                  Qty   Unit fee   External  Insurance     Amount
+---------------------------------------------------------------------------
+Consultation                 2      75.00       0.00       0.00     150.00
+Operation                    1        800     100.00       0.00     900.00
+Vaccination                  1      50.00       0.00       0.00      50.00
+Medicine                     3      25.00       0.00       0.00      75.00
+---------------------------------------------------------------------------
+Total estimated cost: GBP 1175.00
+
+Client decision
+1. Agree
+2. Request changes
+3. Decline
+0. Return to courses
+Choice: Client decision recorded: AGREED
+Estimate and agreement saved against TC-003.
+
+Estimate history (course TC-003)
+EST-001 | GBP 1175.00 | AGREED
+
+Select a planned treatment course
+1. TC-001 - Standard pricing
+2. TC-002 - Insurance-adjusted pricing
+3. TC-003 - Missing operation fee
+0. Exit
+Choice: Session ended. Demonstration records are stored in memory only.

@@ -1,0 +1,61 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.lhm:LHMCostEstimation >----------------------
+[INFO] Building LHM Cost Estimation - Faris Raffi 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ LHMCostEstimation ---
+[INFO] skip non existing resourceDirectory /workspace/scratch/e6cd0368d042/Faris_LHMCostEstimation/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ LHMCostEstimation ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- exec:3.5.0:java (default-cli) @ LHMCostEstimation ---
+LH MEDICAL COMPANY - ESTIMATE TREATMENT COSTS
+Demonstration only: fictional clients and charges.
+
+Select a planned treatment course
+1. TC-001 - Standard pricing
+2. TC-002 - Insurance-adjusted pricing
+3. TC-003 - Missing operation fee
+0. Exit
+Choice: 
+Course: TC-001 | Client: Alex Taylor | Practitioner: Dr. Morgan
+
+ESTIMATE EST-001 | 2026-12-17 | PENDING
+Presented by: Dr. Morgan (CP-01)
+Pricing: Standard
+All amounts in GBP
+Treatment                  Qty   Unit fee   External  Insurance     Amount
+---------------------------------------------------------------------------
+Consultation                 2      75.00       0.00       0.00     150.00
+Operation                    1     800.00     100.00       0.00     900.00
+Vaccination                  1      50.00       0.00       0.00      50.00
+Medicine                     3      25.00       0.00       0.00      75.00
+---------------------------------------------------------------------------
+Total estimated cost: GBP 1175.00
+
+Client decision
+1. Agree
+2. Request changes
+3. Decline
+0. Return to courses
+Choice: Client decision recorded: AGREED
+Estimate and agreement saved against TC-001.
+
+Estimate history (course TC-001)
+EST-001 | GBP 1175.00 | AGREED
+
+Select a planned treatment course
+1. TC-001 - Standard pricing
+2. TC-002 - Insurance-adjusted pricing
+3. TC-003 - Missing operation fee
+0. Exit
+Choice: Session ended. Demonstration records are stored in memory only.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.497 s
+[INFO] Finished at: 2026-12-17T16:12:26-08:00
+[INFO] ------------------------------------------------------------------------

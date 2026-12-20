@@ -1,0 +1,52 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.lhm:LHMCostEstimation >----------------------
+[INFO] Building LHM Cost Estimation - Faris Raffi 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ LHMCostEstimation ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ LHMCostEstimation ---
+[INFO] skip non existing resourceDirectory /workspace/scratch/e6cd0368d042/Faris_LHMCostEstimation/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ LHMCostEstimation ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 26 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ LHMCostEstimation ---
+[INFO] skip non existing resourceDirectory /workspace/scratch/e6cd0368d042/Faris_LHMCostEstimation/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ LHMCostEstimation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ LHMCostEstimation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.lhm.lhmcostestimation.InMemoryTreatmentCourseAccessTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.lhm.lhmcostestimation.InMemoryTreatmentCourseAccessTest
+[INFO] Running com.lhm.lhmcostestimation.CostCalculatorTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.lhm.lhmcostestimation.CostCalculatorTest
+[INFO] Running com.lhm.lhmcostestimation.ActorAndEstimateStatusTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.lhm.lhmcostestimation.ActorAndEstimateStatusTest
+[INFO] Running com.lhm.lhmcostestimation.TreatmentChargeServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.lhm.lhmcostestimation.TreatmentChargeServiceTest
+[INFO] Running com.lhm.lhmcostestimation.CostEstimationSystemTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.lhm.lhmcostestimation.CostEstimationSystemTest
+[INFO] Running com.lhm.lhmcostestimation.ConsoleWorkflowTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.lhm.lhmcostestimation.ConsoleWorkflowTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.815 s
+[INFO] Finished at: 2026-12-17T16:08:19-08:00
+[INFO] ------------------------------------------------------------------------

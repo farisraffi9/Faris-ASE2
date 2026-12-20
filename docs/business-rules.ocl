@@ -1,0 +1,153 @@
+-- OCL 2.x contracts on the A1 logical class model refined in A2.
+-- UML Decimal maps to OCL Real (Java BigDecimal).
+-- Java List maps to ordered Sequence; getters expose the named model properties.
+-- status is the String-valued A1 property, backed internally by EstimateStatus.
+-- Optional money fields may be undefined while a treatment item is being planned.
+-- The system lookup operations are queries over existing course/estimate IDs.
+-- For normal completion, the lookup precondition is that the supplied ID exists.
+
+context TreatmentItem
+def: validFor(insurance : Boolean) : Boolean =
+    if self.unitFee.oclIsUndefined() or
+       self.externalProviderFee.oclIsUndefined()
+    then false
+    else
+        self.quantity > 0 and self.unitFee >= 0 and
+        self.externalProviderFee >= 0 and
+        (if self.insuranceSurcharge.oclIsUndefined()
+         then not insurance
+         else self.insuranceSurcharge >= 0
+         endif)
+    endif
+
+-- BR1: multiplicities and association navigation
+context TreatmentCourse
+inv ExactlyOneClient: not self.client.oclIsUndefined()
+inv ExactlyOnePractitioner: not self.practitioner.oclIsUndefined()
+inv AtLeastOneTreatmentItem: self.treatmentItems->size() >= 1
+inv TreatmentItemsPresent:
+    self.treatmentItems->forAll(i | not i.oclIsUndefined())
+inv UniqueItemIds: self.treatmentItems->isUnique(i | i.itemId)
+inv EstimatesBelongToCourse:
+    self.estimates->forAll(e | e.courseId = self.courseId)
+inv UniqueEstimateIds: self.estimates->isUnique(e | e.estimateId)
+
+context TreatmentItem
+inv ExactlyOneCharge: not self.treatmentCharge.oclIsUndefined()
+
+context TreatmentCharge
+inv ExactlyOneCalculator: not self.calculator.oclIsUndefined()
+
+context EstimateLine
+inv ExactlyOneTreatmentItem: not self.treatmentItem.oclIsUndefined()
+inv NonNegativeAmount: self.estimatedAmount >= 0
+
+context CostEstimate
+inv AtLeastOneLine: self.estimateLines->size() >= 1
+inv EstimateLinesPresent:
+    self.estimateLines->forAll(l | not l.oclIsUndefined())
+inv CorrectTotal:
+    self.totalAmount = self.estimateLines->collect(l | l.estimatedAmount)->sum()
+inv ValidStatus:
+    Set{'PENDING', 'AGREED', 'DECLINED', 'SUPERSEDED'}->includes(self.status)
+inv CompleteCharges:
+    self.estimateLines->forAll(l | l.treatmentItem.validFor(self.insuranceAdjusted))
+
+context CostEstimate::calculateTotal() : Real
+post SumOfRoundedLines:
+    result = self.estimateLines->collect(l | l.estimatedAmount)->sum()
+
+-- BR2: valid charge information is required before calculating an estimate.
+context CostEstimationSystem::validateCharges(courseId : String) : Boolean
+post ValidIfAllItemsValid:
+    let c : TreatmentCourse = self.getTreatmentCourse(courseId) in
+    result = c.treatmentItems->forAll(i | i.validFor(c.insuranceAdjusted))
+
+context TreatmentItem::calculateBaseAmount() : Real
+pre ValidQuantityAndUnitFee:
+    if self.unitFee.oclIsUndefined() then false
+    else self.quantity > 0 and self.unitFee >= 0
+    endif
+post BaseAmount: result = self.quantity * self.unitFee
+
+-- BR3: each final line is rounded half up to two decimal places (nonnegative).
+context StandardCostCalculator::calculateCost(item : TreatmentItem) : Real
+pre CompleteStandardCharges: item.validFor(false)
+post StandardAmount:
+    result = ((item.quantity * item.unitFee + item.externalProviderFee) * 100).round() / 100
+
+context InsuranceAdjustedCalculator::calculateCost(item : TreatmentItem) : Real
+pre CompleteInsuranceCharges: item.validFor(true)
+post InsuranceAmount:
+    result = ((item.quantity * item.unitFee + item.externalProviderFee +
+              item.insuranceSurcharge) * 100).round() / 100
+
+context EstimateLine::updateAmount(value : Real)
+pre NonNegative:
+    if value.oclIsUndefined() then false else value >= 0 endif
+post RoundedAmount: self.estimatedAmount = (value * 100).round() / 100
+
+-- BR4: initial estimate is saved only when all required charges are available.
+context CostEstimationSystem::estimateTreatmentCosts(courseId : String) : CostEstimate
+pre NoExistingEstimate:
+    self.getTreatmentCourse(courseId).estimates->isEmpty()
+pre ValidCharges: self.validateCharges(courseId)
+post NewPendingEstimate:
+    let c : TreatmentCourse = self.getTreatmentCourse(courseId) in
+    result.status = 'PENDING' and result.courseId = courseId and
+    c.estimates = c.estimates@pre->append(result) and
+    result.estimateLines->collect(l | l.treatmentItem)->asSequence() = c.treatmentItems
+
+-- BR5: only the current pending version may be revised.
+context CostEstimationSystem::reviseEstimate(estimateId : String,
+    updatedItems : Sequence(TreatmentItem)) : CostEstimate
+pre CurrentPending:
+    let e : CostEstimate = self.getEstimate(estimateId) in
+    let c : TreatmentCourse = self.getTreatmentCourse(e.courseId) in
+    c.estimates->last() = e and e.status = 'PENDING'
+pre ValidUpdatedItems:
+    let c : TreatmentCourse = self.getTreatmentCourse(self.getEstimate(estimateId).courseId) in
+    if updatedItems.oclIsUndefined() then false
+    else
+        if updatedItems->isEmpty() or
+           updatedItems->exists(i | i.oclIsUndefined())
+        then false
+        else
+            updatedItems->isUnique(i | i.itemId) and
+            updatedItems->forAll(i | i.validFor(c.insuranceAdjusted))
+        endif
+    endif
+post SeparateRevision:
+    let old : CostEstimate = self.getEstimate(estimateId) in
+    let c : TreatmentCourse = self.getTreatmentCourse(old.courseId) in
+    result.estimateId <> estimateId and result.status = 'PENDING' and
+    old.status = 'SUPERSEDED' and old.totalAmount = old.totalAmount@pre and
+    c.estimates = c.estimates@pre->append(result) and
+    c.estimates->includes(old) and c.estimates->last() = result and
+    c.treatmentItems = updatedItems and
+    result.estimateLines->collect(l | l.treatmentItem)->asSequence() = updatedItems
+
+-- BR6: agreement or decline can be recorded only for the current pending estimate.
+context CostEstimationSystem::recordClientDecision(estimateId : String, decision : String)
+pre CurrentPending:
+    let e : CostEstimate = self.getEstimate(estimateId) in
+    let c : TreatmentCourse = self.getTreatmentCourse(e.courseId) in
+    c.estimates->last() = e and e.status = 'PENDING'
+pre ValidDecision: Set{'AGREED', 'DECLINED'}->includes(decision)
+pre AgreementRequiresCompleteCharges:
+    decision = 'AGREED' implies
+    self.validateCharges(self.getEstimate(estimateId).courseId)
+post DecisionStored: self.getEstimate(estimateId).status = decision
+
+context CostEstimate::recordDecision(decision : String)
+pre Pending: self.status = 'PENDING'
+pre ValidDecision: Set{'AGREED', 'DECLINED'}->includes(decision)
+post DecisionStored: self.status = decision
+post AmountUnchanged: self.totalAmount = self.totalAmount@pre
+
+-- A revision request is an actor action, not a final status.
+context Client::decideOnEstimate(estimate : CostEstimate, decision : String) : String
+pre PendingEstimate: estimate.status = 'PENDING'
+pre ValidClientAction: Set{'AGREED', 'DECLINED', 'REVISE'}->includes(decision)
+post ActionReturned: result = decision
+post NoStateChange: estimate.status = estimate.status@pre
